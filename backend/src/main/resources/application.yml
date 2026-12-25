@@ -1,0 +1,21 @@
+server:
+  port: 8080
+spring:
+  application:
+    name: krikbuzz-api
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/krikbuzz}
+    username: ${SPRING_DATASOURCE_USERNAME:krikbuzz}
+    password: ${SPRING_DATASOURCE_PASSWORD:change-me}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
